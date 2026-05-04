@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Keyboard</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #00ff00;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .keyboard {
+            display: grid;
+            grid-template-columns: repeat(15, 40px);
+            grid-template-rows: repeat(5, 60px);
+            gap: 5px;
+            background: #1a1a1a;
+            border: 2px solid #00ff00;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #00ff00;
+        }
+        .key {
+            background: #333;
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.1s;
+            border-radius: 5px;
+        }
+        .key:hover {
+            background: #00ff00;
+            color: #000;
+            box-shadow: 0 0 10px #00ff00;
+        }
+        .key:active {
+            transform: scale(0.95);
+        }
+        .key.special {
+            grid-column: span 2;
+            font-size: 14px;
+        }
+        .display {
+            grid-column: 1 / -1;
+            height: 80px;
+            background: #000;
+            border: 2px solid #00ff00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="keyboard">
+        <div class="display" id="display">00000000</div>
+        <div class="key" data-key="1">1</div>
+        <div class="key" data-key="2">2</div>
+        <div class="key" data-key="3">3</div>
+        <div class="key" data-key="4">4</div>
+        <div class="key" data-key="5">5</div>
+        <div class="key" data-key="6">6</div>
+        <div class="key" data-key="7">7</div>
+        <div class="key" data-key="8">8</div>
+        <div class="key" data-key="9">9</div>
+        <div class="key" data-key="0">0</div>
+        <div class="key special" data-key="A">A</div>
+        <div class="key special" data-key="B">B</div>
+        <div class="key" data-key="C">C</div>
+        <div class="key" data-key="D">D</div>
+        <div class="key" data-key="E">E</div>
+        <div class="key" data-key="F">F</div>
+        <div class="key special" data-key="CLR">CLR</div>
+        <div class="key" data-key="ENT">ENT</div>
+    </div>
+    <script>
+        const display = document.getElementById('display');
+        let buffer = '';
+        document.querySelectorAll('.key').forEach(key => {
+            key.addEventListener('click', () => {
+                const val = key.dataset.key;
+                if (val === 'CLR') {
+                    buffer = '';
+                    display.textContent = '00000000';
+                } else if (val === 'ENT') {
+                    console.log('Entered:', buffer);
+                    buffer = '';
+                    display.textContent = '00000000';
+                } else {
+                    buffer += val;
+                    if (buffer.length > 8) buffer = buffer.slice(-8);
+                    display.textContent = buffer.padStart(8, '0').toUpperCase();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

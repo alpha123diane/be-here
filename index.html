@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Computer Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>8-Bit Virtual Computer</h1>
+        <div class="screen">
+            <div class="screen-bezel">
+                <div class="screen-power"></div>
+            </div>
+            <canvas id="display" width="400" height="240"></canvas>
+        </div>
+        <div class="controls">
+            <textarea id="program" placeholder="Enter assembly code&#10;Examples:&#10;LOAD 0x05&#10;LOADB 0x03&#10;ADD&#10;STORE 0x10&#10;HALT&#10;Use full keyboard below" rows="8" cols="40"></textarea>
+            <div class="buttons">
+                <button id="assemble">Assemble</button>
+                <button id="run">Run</button>
+                <button id="step">Step</button>
+                <button id="reset">Reset</button>
+            </div>
+        </div>
+        <div class="full-keyboard">
+            <h3>Full Computer Keyboard</h3>
+            <div id="keyboard"></div>
+        </div>
+        <div class="registers">
+            <h3>Registers</h3>
+            <div id="reg-display"></div>
+        </div>
+        <div class="memory">
+            <h3>Memory (first 32 bytes)</h3>
+            <div id="mem-display"></div>
+        </div>
+        <div class="status">
+            <span>PC: <span id="pc">0x00</span></span>
+            <span>Status: <span id="status">Ready</span></span>
+        </div>
+        </div>
+        <footer class="footer">
+            <p>RODRIGUE IG</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
